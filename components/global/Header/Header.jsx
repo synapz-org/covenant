@@ -1,21 +1,21 @@
 "use client";
 
+import { data } from "@/data/data";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useTransition } from "@/lib/transitionStore";
-import { globalData } from "@/data/data";
-import HeaderDesktop from "./HeaderDesktop";
-import HeaderMobile from "./HeaderMobile";
 import Container from "@/objects/Container";
-import useWindowSize from "@/hooks/useWindowSize";
+import { motion } from "framer-motion";
+import Logo from "@/objects/SVG/Logo";
+// import useWindowSize from "@/hooks/useWindowSize";
 import { useTheme } from "@/lib/themeStore";
 
 export default function Header() {
   const { theme, setTheme } = useTheme();
-  const data = globalData.header;
+  const { header } = data;
   const { isTransitioning, endTransition } = useTransition();
-  const { width } = useWindowSize();
-  const isMobile = width < 768;
+  // const { width } = useWindowSize();
+  // const isMobile = width < 768;
 
   const pathname = usePathname();
 
@@ -41,14 +41,45 @@ export default function Header() {
 
   return (
     <Container
-      className="cHeader z-[2000]"
-      initial="hidden"
-      variants={variants}
-      animate={isTransitioning ? "hidden" : "visible"}
+      className="cHeader !absolute left-0 top-0 z-[2000] w-full"
       tag="header"
+      padding
     >
-      {!isMobile && <HeaderDesktop data={data} />}
-      {isMobile && <HeaderMobile data={data} />}
+      <motion.div
+        initial="hidden"
+        animate={isTransitioning ? "hidden" : "visible"}
+        variants={variants}
+        className="flex items-start justify-between py-[1.2rem] sm:py-[2rem]"
+      >
+        <Logo className="h-auto w-[28rem] text-black-1000 transition-colors duration-250 dark:text-red-light sm:w-[38rem]" />
+
+        <div className="flex items-center gap-[3.2rem] text-[1.8rem] font-medium tracking-[-0.02em]">
+          {/* Theme toggle */}
+          <button
+            onClick={() => {
+              setTheme("light");
+            }}
+          >
+            {" "}
+            light
+          </button>
+          <button
+            onClick={() => {
+              setTheme("dark");
+            }}
+          >
+            {" "}
+            dark
+          </button>
+
+          {/* Socials */}
+          {header.socials.map((social) => (
+            <a href={social.src} target={social.target} key={social.label}>
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </motion.div>
     </Container>
   );
 }

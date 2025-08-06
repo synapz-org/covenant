@@ -44,6 +44,16 @@ const montreal = localFont({
       weight: "300",
       style: "normal",
     },
+    {
+      path: "../../styles/fonts/PPNeueMontreal-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../styles/fonts/PPNeueMontreal-Medium.woff",
+      weight: "500",
+      style: "normal",
+    },
   ],
 });
 
@@ -62,9 +72,7 @@ export default async function RootLayout({ children }) {
             options={{ lerp: 0.1, duration: 1.2, smoothTouch: true }}
           >
             <Header />
-            <main className="main relative min-h-[100svh] bg-white-0 text-black-900 transition-colors duration-250 dark:bg-black-1000 dark:text-white-0">
-              {children}
-            </main>
+            <main className="main relative min-h-[100svh]">{children}</main>
 
             {/* GA scripts safely injected here */}
             {GA_ID && <GoogleAnalytics id={GA_ID} />}
@@ -84,5 +92,5 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#A80000",
+  themeColor: "#FF3A3A",
 };

@@ -1,23 +1,27 @@
 export const data = {
   header: {
-    logo: "/images/logo.svg",
+    logoLight: "/images/logo-light.svg",
+    logoDark: "/images/logo-dark.svg",
 
     socials: [
       {
-        _key: "x",
-        label: "x",
-        src: "https://x.com/",
+        label: "Github",
+        src: "https://github.com/",
         target: "_blank",
       },
       {
-        _key: "discord",
-        label: "Discord",
-        src: "https://discord.com/",
-        target: "_blank",
+        label: "Contact",
+        src: "mailto:contact@covenant.ai",
+        target: "_self",
       },
     ],
   },
-  footer: {
-    copyright: "Ridges AI",
-  },
+  headings: [
+    {
+      text: "One Covenant, Many Orders",
+    },
+    {
+      text: "Summon holy compute",
+    },
+  ],
 };
