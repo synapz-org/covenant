@@ -111,6 +111,8 @@ module.exports = {
         inOutQuint: "cubic-bezier(0.86, 0, 0.07, 1)",
         inOutExpo: "cubic-bezier(1, 0, 0, 1)",
         inOutCirc: "cubic-bezier(0.785, 0.135, 0.15, 0.86)",
+
+        custom: "cubic-bezier(0.87, 0, 0.13, 1)",
       },
     },
   },

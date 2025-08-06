@@ -41,7 +41,7 @@ export default function Header() {
 
   return (
     <Container
-      className="cHeader !absolute left-0 top-0 z-[2000] w-full"
+      className="cHeader !fixed left-0 top-0 z-[2000] w-full"
       tag="header"
       padding
     >

@@ -24,4 +24,42 @@ export const data = {
       text: "Summon holy compute",
     },
   ],
+  sections: [
+    {
+      title: "Templar",
+      logo: "/images/templar.svg",
+
+      videoLight: "",
+      videoDark: "",
+
+      link: {
+        src: "https://github.com/",
+        target: "_blank",
+      },
+    },
+    {
+      title: "Basilica",
+      logo: "/images/basilica.svg",
+
+      videoLight: "",
+      videoDark: "",
+
+      link: {
+        src: "https://basilica.vercel.app/",
+        target: "_blank",
+      },
+    },
+    {
+      title: "Soon",
+      logo: "/images/basilica.svg",
+
+      videoLight: "",
+      videoDark: "",
+
+      link: {
+        src: "https://github.com/",
+        target: "_blank",
+      },
+    },
+  ],
 };

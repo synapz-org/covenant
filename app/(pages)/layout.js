@@ -69,7 +69,13 @@ export default async function RootLayout({ children }) {
         <body>
           <ReactLenis
             root
-            options={{ lerp: 0.1, duration: 1.2, smoothTouch: true }}
+            options={{
+              lerp: 0.1,
+              duration: 1.2,
+              smoothTouch: true,
+              // orientation: "horizontal",
+              // infinite: true,
+            }}
           >
             <Header />
             <main className="main relative min-h-[100svh]">{children}</main>
