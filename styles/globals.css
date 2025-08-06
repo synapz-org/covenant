@@ -1,0 +1,180 @@
+@import "./vendors/lenis.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /**
+	* Custom css easings
+  */
+  --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  --ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  --ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+  --ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
+
+  --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
+  --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
+  --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+::selection {
+  @apply bg-red-dark text-white-0;
+}
+
+/**
+ * HTML document & body
+ */
+html,
+body {
+  /* Layout */
+  max-width: 100%;
+  min-height: 100%;
+  min-width: 320px;
+  overflow-x: clip;
+  width: 100%;
+  /* overflow-y: clip; */
+
+  /* Typography */
+  font-weight: 400;
+  font-kerning: none;
+  font-size: 1.6rem;
+
+  /* Colors */
+  /* @apply bg-white-0 text-black-900 dark:bg-black-1000 dark:text-white-0; */
+
+  /* Font smoothing */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  /* Scroll behaviour */
+  scroll-behavior: initial;
+  min-height: 100%;
+
+  &:not(.has-reduced-motion) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* 
+ * To see the current setup, check public/fluid-setup.png
+ * Uncomment font-size to stop scaling 1620px
+ */
+
+/* New */
+/* 
+html {
+  font-size: calc(-0.12499999999999967rem + 0.833333333333333vw);
+}
+@media screen and (max-width: 1620px) {
+  html {
+    font-size: calc(-0.12500000000000044rem + 0.8333333333333338vw);
+  }
+}
+@media screen and (max-width: 1440px) {
+  html {
+    font-size: calc(0.46749999999999997rem + 0.17500000000000004vw);
+  }
+}
+@media screen and (max-width: 640px) {
+  html {
+    font-size: calc(0.47115384615384615rem + 0.3846153846153845vw);
+  }
+}
+@media screen and (max-width: 380px) {
+  html {
+    font-size: calc(0.49983509234828494rem + 0.2638522427440633vw);
+  }
+} */
+
+/* Old */
+html {
+  font-size: calc(0.2852348993288591rem + 0.3355704697986577vw);
+}
+@media screen and (max-width: 1620px) {
+  html {
+    font-size: calc(0.28523489932885904rem + 0.3355704697986578vw);
+  }
+}
+@media screen and (max-width: 1024px) {
+  html {
+    font-size: calc(0.3958333333333333rem + 0.2604166666666667vw);
+  }
+}
+@media screen and (max-width: 640px) {
+  html {
+    font-size: calc(0.47115384615384615rem + 0.3846153846153845vw);
+  }
+}
+@media screen and (max-width: 380px) {
+  html {
+    font-size: calc(0.49983509234828494rem + 0.2638522427440633vw);
+  }
+}
+
+.inset-center {
+  width: 100%;
+  height: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Hide VideoPlayer controls until video is playing */
+[data-media-player] {
+  &:not([data-started]) {
+    .plyr__controls {
+      transform: translateY(100%);
+    }
+  }
+}
+
+::view-transition-group(root) {
+  z-index: auto !important;
+}
+
+::view-transition-image-pair(root) {
+  isolation: isolate;
+  will-change: transform, opacity, clip-path;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 10000;
+  animation: none !important;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: none !important;
+}
+
+:where([data-media-provider] video),
+:where([data-media-provider] iframe) {
+  object-fit: cover !important;
+}
+
+.no-select,
+.no-select * {
+  user-select: none !important;
+}
