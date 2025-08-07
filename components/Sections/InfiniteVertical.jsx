@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect } from "react";
 import Container from "./Container";
 
 const getClones = (sections, bufferSize) => {
@@ -16,7 +16,6 @@ export default function InfiniteVertical({ data }) {
   const { sections } = data;
   const bufferSize = 2;
   const clones = getClones(sections, bufferSize);
-  const sectionCount = sections.length;
   const containerRef = useRef(null);
   const sectionHeights = useRef([]);
   const sequenceHeight = useRef(0);
@@ -34,27 +33,33 @@ export default function InfiniteVertical({ data }) {
     containerRef.current.scrollTop = sequenceHeight.current;
   }, [sections]);
 
-  // Infinite wrap logic
-  const handleScroll = useCallback(() => {
-    if (!containerRef.current) return;
-    const y = containerRef.current.scrollTop;
-    const totalHeight = sequenceHeight.current * (bufferSize * 2 + 1);
-    // If near top, jump to center
-    if (y <= 0) {
-      containerRef.current.scrollTop = y + sequenceHeight.current;
+  // rAF loop for seamless infinite scroll
+  useEffect(() => {
+    let running = true;
+    function checkScroll() {
+      if (!containerRef.current) return;
+      const y = containerRef.current.scrollTop;
+      const totalHeight = sequenceHeight.current * (bufferSize * 2 + 1);
+      const buffer = sectionHeights.current[0] || 10;
+
+      if (y <= buffer) {
+        containerRef.current.scrollTop = y + sequenceHeight.current;
+      } else if (y >= totalHeight - window.innerHeight - buffer) {
+        containerRef.current.scrollTop = y - sequenceHeight.current;
+      }
+      if (running) requestAnimationFrame(checkScroll);
     }
-    // If near bottom, jump to center
-    else if (y >= totalHeight - window.innerHeight) {
-      containerRef.current.scrollTop = y - sequenceHeight.current;
-    }
-  }, []);
+    requestAnimationFrame(checkScroll);
+    return () => {
+      running = false;
+    };
+  }, [sections]);
 
   return (
     <div
       ref={containerRef}
       className="mobileScroller fixed left-0 top-0 flex h-[100vh] w-[100vw] flex-col overflow-y-scroll"
-      onScroll={handleScroll}
-      style={{ WebkitOverflowScrolling: "touch" }}
+      style={{ overscrollBehavior: "none", WebkitOverflowScrolling: "touch" }}
     >
       {clones.map((section, idx) => (
         <Container key={section._key || idx} data={{ sections: [section] }} />
