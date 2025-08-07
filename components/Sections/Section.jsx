@@ -1,61 +1,66 @@
 import SVG from "@/objects/SVG";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useTransition } from "@/lib/transitionStore";
-
-const variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      type: "tween",
-      duration: 0.4,
-      ease: "easeOut",
-      delay: 0.4,
-      when: "beforeChildren",
-    },
-  },
-};
-
-const opacityVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 0 },
-  },
-};
-
-const blurVariants = {
-  hidden: { filter: "blur(6px)", opacity: 0 },
-  visible: {
-    filter: "blur(0px)",
-    opacity: 1,
-    transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 0.1 },
-  },
-};
-
-const sizeVariants = {
-  hidden: { scale: 0 },
-  visible: {
-    scale: 1,
-    transition: {
-      type: "tween",
-      duration: 0.6,
-      ease: [0.87, 0, 0.13, 1.0],
-      delay: 0.1,
-    },
-  },
-};
-
-const arrowVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { type: "tween", duration: 0.4, ease: "easeOut", delay: 0.45 },
-  },
-};
 
 export default function Section({ data }) {
   const { isTransitioning } = useTransition();
+
+  const variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        type: "tween",
+        duration: 0.4,
+        ease: "easeOut",
+        delay: 0.4,
+        when: "beforeChildren",
+      },
+    },
+  };
+
+  const opacityVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 0 },
+    },
+  };
+
+  const blurVariants = {
+    hidden: { filter: "blur(6px)", opacity: 0 },
+    visible: {
+      filter: "blur(0px)",
+      opacity: 1,
+      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 0.1 },
+    },
+  };
+
+  const sizeVariants = {
+    hidden: { scale: 0 },
+    visible: {
+      scale: 1,
+      transition: {
+        type: "tween",
+        duration: 0.6,
+        ease: [0.87, 0, 0.13, 1.0],
+        delay: 0.1,
+      },
+    },
+  };
+
+  const arrowVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        type: "tween",
+        duration: 0.4,
+        ease: "easeOut",
+        delay: 0.45,
+      },
+    },
+  };
 
   return (
     <motion.div
