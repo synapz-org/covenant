@@ -1,6 +1,6 @@
 import { data } from "@/data/data";
 import Headings from "@/components/Headings";
-import Sections from "@/components/Sections/Sections";
+import Infinite from "@/components/Sections/Infinite";
 import Noise from "@/components/Noise";
 
 export default async function HomePage() {
@@ -8,7 +8,7 @@ export default async function HomePage() {
     <>
       <Noise />
       <Headings data={data} />
-      <Sections data={data} />
+      <Infinite data={data} />
     </>
   );
 }
