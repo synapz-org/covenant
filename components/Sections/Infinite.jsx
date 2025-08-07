@@ -1,140 +1,106 @@
 "use client";
-import Sections from "./Sections";
-import { useRef, useState, useEffect } from "react";
-import { useMotionValue } from "motion/react";
-import { lerp } from "@/lib/utils";
+import { useRef, useEffect, useCallback } from "react";
+import { useMotionValue, useAnimationFrame } from "motion/react";
+import Container from "./Container";
 
-export default function Infinite({ data }) {
-  const scrollerRef = useRef(null);
-  const containerRef = useRef(null);
-  const sectionsRef = useRef(null);
+// Helper pentru a genera array de clone
+const getClones = (sections, bufferSize) => {
+  const clones = [];
+  for (let i = -bufferSize; i <= bufferSize; i++) {
+    sections.forEach((section, idx) => {
+      clones.push({ ...section, _clone: i, _key: `${i}-${idx}` });
+    });
+  }
+  return clones;
+};
 
+export const Infinite = ({ data }) => {
   const { sections } = data;
-  const sectionCount = sections.length;
-
-  const smoothFactor = 0.05;
   const bufferSize = 2;
+  const clones = getClones(sections, bufferSize);
+  const sectionCount = sections.length;
+  const containerRef = useRef(null);
+  const scrollerRef = useRef(null);
+  const sectionWidths = useRef([]);
+  const sequenceWidth = useRef(0);
 
+  // Motion values
+  const scrollX = useMotionValue(0);
   const targetScrollX = useMotionValue(0);
-  const currentScrollX = useMotionValue(0);
-  const [isAnimating, setIsAnimating] = useState(false);
 
+  // Măsoară lățimea totală a secvenței (o dată la mount)
   useEffect(() => {
-    const setupScroll = () => {
-      scrollerRef.current
-        .querySelectorAll(".clone-section")
-        .forEach((clone) => {
-          clone.remove();
-        });
+    if (!scrollerRef.current) return;
+    const nodes = Array.from(scrollerRef.current.children);
+    sectionWidths.current = nodes.map((node) => node.offsetWidth);
+    // Width of one sequence (not all clones)
+    sequenceWidth.current = nodes
+      .slice(sections.length * bufferSize, sections.length * (bufferSize + 1))
+      .reduce((a, b) => a + b.offsetWidth, 0);
+    // Center on the first "real" sequence
+    scrollX.set(sequenceWidth.current);
+    targetScrollX.set(sequenceWidth.current);
+  }, [sections]);
 
-      const originalSections = Array.from(
-        scrollerRef.current.querySelectorAll("section:not(.clone-section)"),
-      );
+  // Animare smooth
+  useAnimationFrame(() => {
+    const current = scrollX.get();
+    const target = targetScrollX.get();
+    if (Math.abs(current - target) > 0.1) {
+      scrollX.set(current + (target - current) * 0.08);
+    }
+    let x = scrollX.get();
+    // Infinite wrap logic
+    if (x <= 0) {
+      x += sequenceWidth.current;
+      scrollX.set(x);
+      targetScrollX.set(targetScrollX.get() + sequenceWidth.current);
+    } else if (
+      x >=
+      sequenceWidth.current * (bufferSize * 2 + 1) - window.innerWidth
+    ) {
+      x -= sequenceWidth.current;
+      scrollX.set(x);
+      targetScrollX.set(targetScrollX.get() - sequenceWidth.current);
+    }
+    if (scrollerRef.current) {
+      scrollerRef.current.style.transform = `translateX(-${x}px)`;
+    }
+  });
 
-      const templateSections =
-        originalSections.length > 0 ? originalSections : sectionsRef.current;
-
-      let sequenceWidth = 0;
-
-      templateSections.forEach((section) => {
-        sequenceWidth += parseFloat(getComputedStyle(section).width);
-      });
-
-      for (let i = -bufferSize; i < 0; i++) {
-        templateSections.forEach((section, index) => {
-          const clone = section.cloneNode(true);
-          clone.classList.add("clone-section");
-          clone.setAttribute("data-clone-index", `${i}-${index}`);
-          scrollerRef.current.appendChild(clone);
-        });
-      }
-
-      if (originalSections.length === 0) {
-        templateSections.forEach((section, index) => {
-          const clone = section.cloneNode(true);
-          clone.setAttribute("data-clone-index", `0-${index}`);
-          scrollerRef.current.appendChild(clone);
-        });
-      }
-
-      for (let i = 0; i <= bufferSize; i++) {
-        templateSections.forEach((section, index) => {
-          const clone = section.cloneNode(true);
-          clone.classList.add("clone-section");
-          clone.setAttribute("data-clone-index", `${i}-${index}`);
-          scrollerRef.current.appendChild(clone);
-        });
-      }
-
-      scrollerRef.current.style.width = `${sequenceWidth * (1 + bufferSize * 2)}px`;
-      targetScrollX.set(sequenceWidth * bufferSize);
-      currentScrollX.set(targetScrollX.get());
-
-      scrollerRef.current.style.transform = `translateX(-${currentScrollX.get()}px)`;
-
-      return sequenceWidth;
-    };
-
-    const checkBoundaryAndReset = (sequenceWidth) => {
-      if (currentScrollX.get() > sequenceWidth * (bufferSize + 0.5)) {
-        targetScrollX.set(targetScrollX.get() - sequenceWidth);
-        currentScrollX.set(targetScrollX.get());
-        scrollerRef.current.style.transform = `translateX(-${currentScrollX.get()}px)`;
-        return true;
-      }
-
-      if (currentScrollX.get() < sequenceWidth * (bufferSize + 0.5)) {
-        targetScrollX.set(targetScrollX.get() + sequenceWidth);
-        currentScrollX.set(targetScrollX.get());
-        scrollerRef.current.style.transform = `translateX(-${currentScrollX.get()}px)`;
-        return true;
-      }
-
-      return false;
-    };
-
-    const animate = (sequenceWidth, forceProgressReset = false) => {
-      currentScrollX.set(
-        lerp(currentScrollX.get(), targetScrollX.get(), smoothFactor),
-      );
-      scrollerRef.current.style.transform = `translateX(-${currentScrollX.get()}px)`;
-
-      //   updateProgress(sequenceWidth, forceProgressReset);
-
-      if (Math.abs(targetScrollX.get() - currentScrollX.get()) < 0.1) {
-        setIsAnimating(false);
-      } else {
-        requestAnimationFrame(() => animate(sequenceWidth));
-      }
-    };
-
-    const sequenceWidth = setupScroll();
-    // updateProgress(sequenceWidth, true);
-
-    containerRef.current.addEventListener("wheel", (e) => {
+  // Scroll handler
+  const handleWheel = useCallback(
+    (e) => {
       e.preventDefault();
       targetScrollX.set(targetScrollX.get() + e.deltaY);
+    },
+    [targetScrollX],
+  );
 
-      const needsReset = checkBoundaryAndReset(sequenceWidth);
-
-      if (!isAnimating) {
-        setIsAnimating(true);
-        requestAnimationFrame(() => animate(sequenceWidth, needsReset));
-      }
-    });
-  }, []);
+  // Attach/detach wheel event
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    return () => container.removeEventListener("wheel", handleWheel);
+  }, [handleWheel]);
 
   return (
     <div
-      className="container fixed left-0 top-0 h-[100vh] w-[100vw]"
       ref={containerRef}
+      className="container fixed left-0 top-0 h-[100vh] w-[100vw]"
     >
       <div
-        className="scroller relative flex h-[100svh] translate-x-0"
         ref={scrollerRef}
+        className="scroller relative flex h-[100svh] will-change-transform"
+        style={{ transition: "none" }}
       >
-        <Sections data={data} ref={sectionsRef} />
+        {clones.map((section, idx) => (
+          <Container key={section._key || idx} data={{ sections: [section] }} />
+        ))}
       </div>
     </div>
   );
-}
+};
+
+export default Infinite;

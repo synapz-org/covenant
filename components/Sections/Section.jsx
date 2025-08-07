@@ -64,7 +64,7 @@ export default function Section({ data }) {
 
   return (
     <motion.div
-      className="relative flex h-[100svh] w-[50vw] flex-shrink-0 items-center justify-center border-r-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10"
+      className="relative flex h-[100svh] w-[100vw] flex-shrink-0 items-center justify-center border-r-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10 md:w-[50vw]"
       initial="hidden"
       animate={isTransitioning ? "hidden" : "visible"}
       variants={variants}
@@ -79,7 +79,7 @@ export default function Section({ data }) {
       <div className="group absolute bottom-[2rem] right-[2.4rem] flex items-end gap-[0.9rem]">
         <motion.p
           variants={blurVariants}
-          className="flex-shrink-0 font-aeonik text-[1.2rem] uppercase transition-opacity duration-350 group-hover:opacity-80"
+          className="flex-shrink-0 font-aeonik text-[1.2rem] uppercase transition-opacity duration-350 group-hover:!opacity-80"
         >
           Explore {data.title}
         </motion.p>

@@ -178,3 +178,12 @@ html {
 .no-select * {
   user-select: none !important;
 }
+
+.mobileScroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
