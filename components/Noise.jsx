@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FRAME_COUNT = 10;
 const FPS = 25;
@@ -11,6 +11,14 @@ export default function Noise() {
   const resizeTimeoutRef = useRef();
   const noiseDataRef = useRef([]);
   const frameRef = useRef(0);
+
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoaded(true);
+    }, 1400);
+  }, []);
 
   // Generate noise frames
   const createNoiseFrames = (ctx, width, height) => {
@@ -84,7 +92,7 @@ export default function Noise() {
       id="noise"
       aria-hidden="true"
       tabIndex={-1}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-[0.07] transition-opacity duration-250 dark:opacity-90"
+      className={`pointer-events-none fixed inset-0 z-0 h-full w-full opacity-[0.07] transition-opacity duration-250 dark:opacity-90 ${!loaded && "!opacity-0"}`}
       ref={noiseRef}
     />
   );
