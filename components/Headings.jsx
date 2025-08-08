@@ -108,7 +108,7 @@ export default function Headings({ data }) {
 
   return (
     <Container
-      className="cHeadings !fixed left-0 top-[4.2rem] z-50 w-full md:top-[6rem]"
+      className="cHeadings !fixed left-0 top-[4.2rem] z-50 w-full md:top-[6.1rem]"
       padding
     >
       <motion.div
@@ -120,7 +120,7 @@ export default function Headings({ data }) {
       >
         {headings.map((item, index) => (
           <div
-            className="absolute left-0 top-0 max-w-[30rem] text-[3.2rem] font-light uppercase leading-[0.95] tracking-[-0.02em] text-red-light transition-colors duration-250 dark:text-white-0 sm:max-w-[42rem] sm:text-[4.1rem]"
+            className="absolute left-0 top-0 max-w-[32rem] text-[3.4rem] font-light uppercase leading-1 tracking-[-0.02em] text-red-light transition-colors duration-250 dark:text-white-0 sm:max-w-[44rem] sm:text-[4.6rem]"
             key={index}
           >
             {item.text}

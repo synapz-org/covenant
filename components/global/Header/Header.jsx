@@ -51,7 +51,7 @@ export default function Header() {
         variants={variants}
         className="flex items-start justify-between py-[1.2rem] sm:py-[2rem]"
       >
-        <Logo className="h-auto w-[28rem] flex-shrink-0 text-black-1000 transition-colors duration-250 dark:text-red-light sm:w-[38rem]" />
+        <Logo className="h-auto w-[24rem] flex-shrink-0 text-black-1000 transition-colors duration-250 dark:text-red-light sm:w-[32.5rem]" />
 
         <div className="flex items-center gap-[3.2rem] text-[1.8rem] font-medium tracking-[-0.02em]">
           {/* Theme toggle */}

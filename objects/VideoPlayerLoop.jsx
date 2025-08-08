@@ -8,15 +8,13 @@ import { useRef, useEffect } from "react";
 import "@vidstack/react/player/styles/base.css";
 import "@vidstack/react/player/styles/plyr/theme.css";
 
-import { MediaPlayer, MediaProvider, Poster } from "@vidstack/react";
+import { MediaPlayer, MediaProvider } from "@vidstack/react";
 
 export default function VideoPlayerLoop({
   video,
   videoDark,
   mobileVideo,
   mobileVideoDark,
-  posterLight,
-  posterDark,
   className = "",
 }) {
   const playerRef = useRef(null);
@@ -58,19 +56,10 @@ export default function VideoPlayerLoop({
           muted
           src={isMobile ? mobileLight : desktopLight}
           load="custom"
-          posterLoad="eager"
-          className={`[&_video]:h-full [&_video]:w-full [&_video]:!object-cover ${className}`}
+          className={`aspect-1 [&_video]:h-full [&_video]:w-auto [&_video]:!object-cover ${className}`}
           ref={playerRef}
         >
-          <MediaProvider>
-            {posterLight && (
-              <Poster
-                className="absolute left-1/2 top-1/2 h-[100svh] w-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-100 transition-opacity delay-250 duration-650 media-started:opacity-0"
-                src={posterLight}
-                alt="Video poster light"
-              />
-            )}
-          </MediaProvider>
+          <MediaProvider />
         </MediaPlayer>
       </motion.div>
       {/* Dark video */}
@@ -87,19 +76,10 @@ export default function VideoPlayerLoop({
           muted
           src={isMobile ? mobileDark : desktopDark}
           load="custom"
-          posterLoad="eager"
-          className={`[&_video]:h-full [&_video]:w-full [&_video]:!object-cover ${className}`}
+          className={`aspect-1 [&_video]:h-full [&_video]:w-full [&_video]:!object-cover ${className}`}
           ref={playerDarkRef}
         >
-          <MediaProvider>
-            {posterDark && (
-              <Poster
-                className="absolute left-1/2 top-1/2 h-[100svh] w-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-100 transition-opacity delay-250 duration-650 media-started:opacity-0"
-                src={posterDark}
-                alt="Video poster dark"
-              />
-            )}
-          </MediaProvider>
+          <MediaProvider />
         </MediaPlayer>
       </motion.div>
     </>

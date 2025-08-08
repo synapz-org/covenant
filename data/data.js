@@ -29,37 +29,43 @@ export const data = {
       title: "Templar",
       logo: "/images/templar.svg",
 
-      videoLight: "",
-      videoDark: "",
+      videoLight: "/videos/templarDark.mp4",
+      videoDark: "/videos/templarDark.mp4",
+      posterLight: "/images/templarDark.png",
+      posterDark: "/images/templarDark.png",
 
       link: {
         src: "https://github.com/",
         target: "_blank",
       },
+      active: true,
     },
     {
       title: "Basilica",
       logo: "/images/basilica.svg",
 
-      videoLight: "",
-      videoDark: "",
+      videoLight: "/videos/basilicaLight.mp4",
+      videoDark: "/videos/basilicaDark.mp4",
+      posterLight: "/images/basilicaLight.png",
+      posterDark: "/images/basilicaDark.png",
 
       link: {
         src: "https://basilica.vercel.app/",
         target: "_blank",
       },
+      active: true,
     },
     {
-      title: "Soon",
-      logo: "/images/basilica.svg",
+      title: "GRAIL // COMING SOON",
+      logo: "/images/soon.svg",
 
-      videoLight: "",
-      videoDark: "",
+      background: "/images/soon.png",
 
       link: {
-        src: "https://github.com/",
-        target: "_blank",
+        src: "#",
+        target: "_self",
       },
+      active: false,
     },
   ],
 };

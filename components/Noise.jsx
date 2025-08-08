@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const FRAME_COUNT = 10;
-const FPS = 25;
+const FRAME_COUNT = 15;
+const FPS = 30;
 
 export default function Noise() {
   const noiseRef = useRef(null);
@@ -92,7 +92,7 @@ export default function Noise() {
       id="noise"
       aria-hidden="true"
       tabIndex={-1}
-      className={`pointer-events-none fixed inset-0 z-0 h-full w-full opacity-[0.07] transition-opacity duration-250 dark:opacity-90 ${!loaded && "!opacity-0"}`}
+      className={`pointer-events-none fixed inset-0 z-0 h-full w-full opacity-[0.07] transition-opacity duration-250 dark:opacity-10 ${!loaded && "!opacity-0"}`}
       ref={noiseRef}
     />
   );

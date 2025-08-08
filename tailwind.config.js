@@ -13,13 +13,13 @@ module.exports = {
   theme: {
     colors: {
       black: {
-        1000: "#101010",
+        1000: "#0e0e0e",
         900: "#171717",
         800: "#2F2F2F",
         500: "#828282",
       },
       white: {
-        0: "#FFFFFF",
+        0: "#f6f6f6",
         100: "#EFEFEF",
         200: "#DDDDDD",
       },

@@ -187,3 +187,7 @@ html {
     display: none;
   }
 }
+
+.grid-area-1 {
+  grid-area: 1 / 1;
+}
