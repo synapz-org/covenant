@@ -1,0 +1,15 @@
+<svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<circle cx="6" cy="6" r="2" stroke="#F4F4F4"/>
+<g id="Repeat group 1_inner" data-figma-trr="r10u5-0f">
+<rect x="5.52051" y="0.020752" width="1" height="2" fill="#F4F4F4"/>
+</g>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(4.68881 -2.38907) rotate(36)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(9.88639 -1.56585) rotate(72)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(13.6074 2.15521) rotate(108)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(14.4307 7.35279) rotate(144)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(12.0416 12.0416) rotate(-180)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(7.35279 14.4307) rotate(-144)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(2.15521 13.6074) rotate(-108)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(-1.56585 9.88639) rotate(-72)"/>
+<use xlink:href="#Repeat%20group%201_inner" transform="translate(-2.38907 4.6888) rotate(-36)"/>
+</svg>

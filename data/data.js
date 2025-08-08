@@ -3,7 +3,7 @@ export const data = {
     logoLight: "/images/logo-light.svg",
     logoDark: "/images/logo-dark.svg",
 
-    socials: [
+    items: [
       {
         label: "Github",
         src: "https://github.com/",
@@ -13,6 +13,26 @@ export const data = {
         label: "Contact",
         src: "mailto:contact@covenant.ai",
         target: "_self",
+      },
+    ],
+    socials: [
+      {
+        label: "X",
+        icon: "/svg/x.svg",
+        src: "https://x.com/",
+        target: "_blank",
+      },
+      {
+        label: "Discord",
+        icon: "/svg/discord.svg",
+        src: "https://discord.com/",
+        target: "_blank",
+      },
+      {
+        label: "Github",
+        icon: "/svg/github.svg",
+        src: "https://github.com/",
+        target: "_blank",
       },
     ],
   },
