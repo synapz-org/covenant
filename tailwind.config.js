@@ -57,7 +57,7 @@ module.exports = {
       padding: {
         "container-xl": "2rem",
         "container-md": "2rem",
-        "container-sm": "1.2rem",
+        "container-sm": "1.8rem",
       },
       aspectRatio: {
         "1/1": "1 / 1",

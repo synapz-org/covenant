@@ -8,11 +8,13 @@ export const data = {
         label: "Github",
         src: "https://github.com/",
         target: "_blank",
+        hasArrow: true,
       },
       {
         label: "Contact",
         src: "mailto:contact@covenant.ai",
         target: "_self",
+        hasArrow: false,
       },
     ],
     socials: [
@@ -49,10 +51,8 @@ export const data = {
       title: "Templar",
       logo: "/images/templar.svg",
 
-      videoLight: "/videos/templarDark.mp4",
+      videoLight: "/videos/templarLight.mp4",
       videoDark: "/videos/templarDark.mp4",
-      posterLight: "/images/templarDark.png",
-      posterDark: "/images/templarDark.png",
 
       link: {
         src: "https://github.com/",
@@ -66,8 +66,6 @@ export const data = {
 
       videoLight: "/videos/basilicaLight.mp4",
       videoDark: "/videos/basilicaDark.mp4",
-      posterLight: "/images/basilicaLight.png",
-      posterDark: "/images/basilicaDark.png",
 
       link: {
         src: "https://basilica.vercel.app/",

@@ -124,7 +124,7 @@ export default function Section({ data }) {
         <Figure
           ratio="1/1"
           image={data.background}
-          className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 scale-[0.75] opacity-20 sm:scale-[0.65]"
+          className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 scale-[0.75] opacity-100 transition-opacity duration-250 dark:opacity-20 sm:scale-[0.65]"
           width={438}
           height={438}
           alt={data.title}
