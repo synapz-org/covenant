@@ -7,9 +7,10 @@ import Sections from "@/components/Sections/Sections";
 export default async function HomePage() {
   return (
     <>
-      <Noise />
+      {/* <Noise /> */}
       <Headings data={data} />
       <Sections data={data} />
+      <Noise />
     </>
   );
 }

@@ -1,9 +1,10 @@
 import SVG from "@/objects/SVG";
 import { motion } from "motion/react";
 import { useTransition } from "@/lib/transitionStore";
-import { Suspense, useEffect, useState } from "react";
-import VideoPlayerLoop from "@/objects/VideoPlayerLoop";
+import { useEffect, useState } from "react";
 import Figure from "@/objects/Figure";
+import Video from "@/components/Video";
+import Noise from "@/components/Noise";
 
 export default function Section({ data }) {
   const { isTransitioning } = useTransition();
@@ -72,14 +73,6 @@ export default function Section({ data }) {
     },
   };
 
-  const videoVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 1.6 },
-    },
-  };
-
   return (
     <motion.div
       className="relative grid h-[100svh] w-[100vw] place-items-center border-b-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10 sm:border-b-[0] sm:border-r-[1px] md:w-[50vw]"
@@ -93,7 +86,7 @@ export default function Section({ data }) {
       >
         <SVG
           src={data.logo}
-          className="h-full max-h-[11.2rem] w-full max-w-[15.5rem] sm:max-h-[15rem] sm:max-w-[19rem]"
+          className="relative z-10 h-full max-h-[11.2rem] w-full max-w-[15.5rem] sm:max-h-[15rem] sm:max-w-[19rem]"
         />
       </motion.div>
 
@@ -126,18 +119,7 @@ export default function Section({ data }) {
           </div>
         </motion.a>
       </div>
-      {isLoaded && data.active && (
-        <motion.div
-          variants={videoVariants}
-          className="grid-area-1 relative w-full"
-        >
-          <VideoPlayerLoop
-            video={data.videoLight}
-            videoDark={data.videoDark}
-            className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 sm:scale-[0.9]"
-          />
-        </motion.div>
-      )}
+      {isLoaded && data.active && <Video data={data} />}
       {!data.active && (
         <Figure
           ratio="1/1"
@@ -145,8 +127,10 @@ export default function Section({ data }) {
           className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 scale-[0.75] opacity-20 sm:scale-[0.65]"
           width={438}
           height={438}
+          alt={data.title}
         />
       )}
+      {/* <Noise isLoaded={isLoaded} /> */}
     </motion.div>
   );
 }

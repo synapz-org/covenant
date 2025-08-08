@@ -56,10 +56,10 @@ export default function VideoPlayerLoop({
           muted
           src={isMobile ? mobileLight : desktopLight}
           load="custom"
-          className={`aspect-1 [&_video]:h-full [&_video]:w-auto [&_video]:!object-cover ${className}`}
+          className={`aspect-1 [&_video]:h-full [&_video]:w-auto [&_video]:!object-cover [&_video]:mix-blend-darken ${className}`}
           ref={playerRef}
         >
-          <MediaProvider />
+          <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000" />
         </MediaPlayer>
       </motion.div>
       {/* Dark video */}
@@ -76,10 +76,10 @@ export default function VideoPlayerLoop({
           muted
           src={isMobile ? mobileDark : desktopDark}
           load="custom"
-          className={`aspect-1 [&_video]:h-full [&_video]:w-full [&_video]:!object-cover ${className}`}
+          className={`aspect-1 [&_video]:h-full [&_video]:w-full [&_video]:!object-cover [&_video]:mix-blend-lighten ${className}`}
           ref={playerDarkRef}
         >
-          <MediaProvider />
+          <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000" />
         </MediaPlayer>
       </motion.div>
     </>
