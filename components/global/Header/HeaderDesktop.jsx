@@ -28,7 +28,7 @@ export default function HeaderDesktop({ data, isTransitioning }) {
         variants={variants}
         className="flex items-start justify-between py-[1.2rem] sm:py-[2rem]"
       >
-        <Logo className="h-auto w-[24rem] flex-shrink-0 text-black-1000 transition-colors duration-250 dark:text-red-light sm:w-[32.5rem]" />
+        <Logo className="h-auto w-[24rem] flex-shrink-0 text-red-light transition-colors duration-250 sm:w-[32.5rem]" />
 
         <div className="flex items-center gap-[3rem]">
           {/* Theme toggle */}
@@ -73,7 +73,11 @@ export default function HeaderDesktop({ data, isTransitioning }) {
           <div className="flex items-center gap-[3rem] text-[1.8rem] font-medium tracking-[-0.02em]">
             {data.items.map((item) => (
               <a href={item.src} target={item.target} key={item.label}>
-                {item.label}
+                <div className="group">
+                  <span className="hover:text-red-light group-hover:transition-colors group-hover:duration-350">
+                    {item.label}
+                  </span>
+                </div>
               </a>
             ))}
           </div>
@@ -81,11 +85,17 @@ export default function HeaderDesktop({ data, isTransitioning }) {
           {/* Socials */}
           <div className="flex items-center gap-[1.8rem]">
             {data.socials.map((item) => (
-              <a href={item.src} target={item.target} key={item.label}>
+              <a
+                href={item.src}
+                target={item.target}
+                key={item.label}
+                className="group relative"
+              >
                 <SVG
                   src={item.icon}
-                  className="h-[2.4rem] w-[2.4rem] transition-all duration-250 dark:invert"
+                  className="relative z-10 h-[2.4rem] w-[2.4rem] transition-all duration-250 group-hover:invert dark:invert dark:group-hover:invert-0"
                 />
+                <div className="absolute inset-[-0.4rem] z-0 scale-[0.6] rounded-[0.3rem] bg-red-light opacity-0 transition-all duration-250 group-hover:scale-100 group-hover:opacity-100"></div>
               </a>
             ))}
           </div>

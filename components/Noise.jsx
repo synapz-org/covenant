@@ -13,7 +13,7 @@ export default function Noise() {
 
   return (
     <div
-      className={`noise mix-blend-color-burn transition-all duration-250 dark:opacity-30 dark:mix-blend-difference ${!isLoaded && "!opacity-0"}`}
+      className={`noise opacity-50 mix-blend-color-burn transition-all duration-250 dark:opacity-35 dark:mix-blend-difference ${!isLoaded && "!opacity-0"} hidden md:fixed`}
     />
   );
 }

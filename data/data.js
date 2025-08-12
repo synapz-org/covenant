@@ -55,7 +55,7 @@ export const data = {
       videoDark: "/videos/templarDark.mp4",
 
       link: {
-        src: "https://github.com/",
+        src: "https://www.tplr.ai/",
         target: "_blank",
       },
       active: true,

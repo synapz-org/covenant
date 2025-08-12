@@ -204,7 +204,6 @@ html {
     url("http://assets.iceable.com/img/noise-transparent.png") repeat 0 0;
   background-repeat: repeat;
   animation: noise-animation 0.2s infinite;
-  opacity: 0.9;
   visibility: visible;
   pointer-events: none;
 }

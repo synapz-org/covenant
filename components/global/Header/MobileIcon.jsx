@@ -34,13 +34,13 @@ export default function MobileIcon({ isOpen, setIsOpen }) {
         initial="closed"
         animate={isOpen ? "open" : "closed"}
         variants={lineUpVariants}
-        className="h-[0.1rem] w-full origin-center bg-black-1000"
+        className="h-[0.1rem] w-full origin-center bg-black-1000 transition-colors duration-250 dark:bg-white-0"
       />
       <motion.div
         initial="closed"
         animate={isOpen ? "open" : "closed"}
         variants={lineDownVariants}
-        className="h-[0.1rem] w-full origin-center bg-black-1000"
+        className="h-[0.1rem] w-full origin-center bg-black-1000 transition-colors duration-250 dark:bg-white-0"
       />
     </button>
   );

@@ -4,11 +4,11 @@ import { useTransition } from "@/lib/transitionStore";
 import { useEffect, useState } from "react";
 import Figure from "@/objects/Figure";
 import Video from "@/components/Video";
-import Noise from "@/components/Noise";
 
 export default function Section({ data }) {
   const { isTransitioning } = useTransition();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
     setTimeout(() => {
@@ -75,10 +75,13 @@ export default function Section({ data }) {
 
   return (
     <motion.div
-      className="relative grid h-[100svh] w-[100vw] place-items-center border-b-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10 sm:border-b-[0] sm:border-r-[1px] md:w-[50vw]"
+      className={`relative mt-[5rem] grid h-[65svh] w-[100vw] place-items-center border-b-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10 sm:border-b-[0] sm:border-r-[1px] md:mt-0 md:h-[100svh] md:w-[45vw] ${data.active && "group cursor-pointer"} ${!data.active && "pointer-events-none"}`}
       initial="hidden"
       animate={isTransitioning ? "hidden" : "visible"}
       variants={variants}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+      onClick={() => window.open(data.link.src, "_blank")}
     >
       <motion.div
         variants={opacityVariants}
@@ -91,7 +94,7 @@ export default function Section({ data }) {
       </motion.div>
 
       <div
-        className={` ${data.active && "group"} absolute bottom-[2rem] right-[2.4rem] z-10 flex items-end gap-[0.9rem]`}
+        className={`absolute bottom-[2rem] right-[2.4rem] z-10 flex items-end gap-[0.9rem]`}
       >
         <motion.p
           variants={blurVariants}
@@ -109,17 +112,17 @@ export default function Section({ data }) {
             <motion.div variants={arrowVariants}>
               <SVG
                 src="/svg/arrow.svg"
-                className="ease-custom absolute right-0 top-0 h-full w-full transition-transform duration-650 group-hover:translate-x-[100%] group-hover:translate-y-[-100%]"
+                className="absolute right-0 top-0 h-full w-full transition-transform duration-650 ease-custom group-hover:translate-x-[100%] group-hover:translate-y-[-100%]"
               />
               <SVG
                 src="/svg/arrow.svg"
-                className="ease-custom absolute right-0 top-0 h-full w-full translate-x-[-100%] translate-y-[100%] transition-transform duration-650 group-hover:translate-x-[0%] group-hover:translate-y-[0%]"
+                className="absolute right-0 top-0 h-full w-full translate-x-[-100%] translate-y-[100%] transition-transform duration-650 ease-custom group-hover:translate-x-[0%] group-hover:translate-y-[0%]"
               />
             </motion.div>
           </div>
         </motion.a>
       </div>
-      {isLoaded && data.active && <Video data={data} />}
+      {isLoaded && data.active && <Video data={data} playing={isHovering} />}
       {!data.active && (
         <Figure
           ratio="1/1"

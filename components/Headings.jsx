@@ -120,7 +120,7 @@ export default function Headings({ data }) {
       >
         {headings.map((item, index) => (
           <div
-            className="absolute left-0 top-0 max-w-[32rem] text-[3.4rem] font-light uppercase leading-1 tracking-[-0.02em] text-red-light transition-colors duration-250 dark:text-white-0 sm:max-w-[44rem] sm:text-[4.6rem]"
+            className="absolute left-0 top-0 max-w-[32rem] text-[3.4rem] font-light uppercase leading-1 tracking-[-0.02em] text-black-1000 transition-colors duration-250 dark:text-white-0 sm:max-w-[44rem] sm:text-[4.6rem]"
             key={index}
           >
             {item.text}

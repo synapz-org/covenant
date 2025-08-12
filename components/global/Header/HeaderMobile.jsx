@@ -1,14 +1,19 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Container from "@/objects/Container";
 import { motion } from "framer-motion";
 import Logo from "@/objects/SVG/Logo";
 import { useTheme } from "@/lib/themeStore";
 import MobileIcon from "./MobileIcon";
-import { useState } from "react";
 import SVG from "@/objects/SVG";
 
 export default function HeaderMobile({ data, isTransitioning }) {
+  const [mounted, setMounted] = useState(false);
   const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const variants = {
     hidden: { filter: "blur(6px)", opacity: 0 },
@@ -58,6 +63,8 @@ export default function HeaderMobile({ data, isTransitioning }) {
     },
   };
 
+  if (!mounted) return null;
+
   return (
     <>
       <Container
@@ -71,7 +78,7 @@ export default function HeaderMobile({ data, isTransitioning }) {
           variants={variants}
           className="flex items-center justify-between py-[1.2rem] sm:py-[2rem]"
         >
-          <Logo className="h-auto w-[24rem] flex-shrink-0 text-black-1000 transition-colors duration-250 dark:text-red-light sm:w-[32.5rem]" />
+          <Logo className="h-auto w-[24rem] flex-shrink-0 text-red-light transition-colors duration-250 sm:w-[32.5rem]" />
           <MobileIcon isOpen={isOpen} setIsOpen={setIsOpen} />
         </motion.div>
       </Container>
@@ -119,7 +126,7 @@ export default function HeaderMobile({ data, isTransitioning }) {
               }}
             >
               {theme === "light" && (
-                <motion.div
+                <motion.span
                   className="absolute inset-0 rounded-[0.3rem] bg-white-0 transition-colors duration-250 dark:bg-black-1000"
                   layoutId="theme-toggle"
                 />
@@ -136,7 +143,7 @@ export default function HeaderMobile({ data, isTransitioning }) {
               }}
             >
               {theme === "dark" && (
-                <motion.div
+                <motion.span
                   className="absolute inset-0 rounded-[0.3rem] bg-white-0 transition-colors duration-250 dark:bg-black-1000"
                   layoutId="theme-toggle"
                 />
