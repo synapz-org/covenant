@@ -44,7 +44,7 @@ export default function VideoPlayerLoop({
     setTimeout(() => {
       playerRef.current?.startLoading();
       playerDarkRef.current?.startLoading();
-    }, 1400); // 1.4 second delay
+    }, 2000);
   }, []);
 
   // --- Play/Pause effect ---

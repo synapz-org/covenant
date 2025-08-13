@@ -13,7 +13,7 @@ export default function Section({ data }) {
   useEffect(() => {
     setTimeout(() => {
       setIsLoaded(true);
-    }, 1400);
+    }, 2000);
   }, []);
 
   const variants = {
@@ -133,7 +133,6 @@ export default function Section({ data }) {
           alt={data.title}
         />
       )}
-      {/* <Noise isLoaded={isLoaded} /> */}
     </motion.div>
   );
 }

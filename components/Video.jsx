@@ -14,8 +14,8 @@ export default function Video({ data, playing }) {
   const variants = {
     hidden: { opacity: 0 },
     visible: {
-      opacity: 1,
-      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 1.6 },
+      opacity: 0.6,
+      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 2.2 },
     },
   };
 
