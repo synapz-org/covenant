@@ -13,7 +13,7 @@ export default function Section({ data }) {
   useEffect(() => {
     setTimeout(() => {
       setIsLoaded(true);
-    }, 2000);
+    }, 1400); // Let the rest of the page load first
   }, []);
 
   const variants = {

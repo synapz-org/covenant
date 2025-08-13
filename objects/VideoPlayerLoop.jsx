@@ -8,7 +8,7 @@ import { useRef, useEffect, useState } from "react";
 import "@vidstack/react/player/styles/base.css";
 import "@vidstack/react/player/styles/plyr/theme.css";
 
-import { MediaPlayer, MediaProvider } from "@vidstack/react";
+import { MediaPlayer, MediaProvider, Poster } from "@vidstack/react";
 
 export default function VideoPlayerLoop({
   video,
@@ -17,6 +17,8 @@ export default function VideoPlayerLoop({
   mobileVideoDark,
   className = "",
   playing = true,
+  posterDark,
+  posterLight,
 }) {
   const playerRef = useRef(null);
   const playerDarkRef = useRef(null);
@@ -44,7 +46,7 @@ export default function VideoPlayerLoop({
     setTimeout(() => {
       playerRef.current?.startLoading();
       playerDarkRef.current?.startLoading();
-    }, 2000);
+    }, 3000);
   }, []);
 
   // --- Play/Pause effect ---
@@ -86,7 +88,15 @@ export default function VideoPlayerLoop({
           ref={playerRef}
           onCanPlay={() => setIsLightReady(true)}
         >
-          <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000" />
+          <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000">
+            {posterLight && (
+              <Poster
+                className="absolute left-1/2 top-1/2 aspect-1 h-auto w-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-100 transition-opacity delay-250 duration-650 media-started:opacity-0"
+                src={posterLight}
+                alt="Video poster light"
+              />
+            )}
+          </MediaProvider>
         </MediaPlayer>
       </motion.div>
       {/* Dark video */}
@@ -102,11 +112,20 @@ export default function VideoPlayerLoop({
           muted
           src={isMobile ? mobileDark : desktopDark}
           load="custom"
+          posterLoad="eager"
           className={`aspect-1 [&_video]:h-full [&_video]:w-full [&_video]:!object-cover [&_video]:mix-blend-lighten ${className}`}
           ref={playerDarkRef}
           onCanPlay={() => setIsDarkReady(true)}
         >
-          <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000" />
+          <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000">
+            {posterDark && (
+              <Poster
+                className="absolute left-1/2 top-1/2 aspect-1 h-auto w-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-100 mix-blend-lighten transition-opacity delay-250 duration-650 media-started:opacity-0"
+                src={posterDark}
+                alt="Video poster dark"
+              />
+            )}
+          </MediaProvider>
         </MediaPlayer>
       </motion.div>
     </>

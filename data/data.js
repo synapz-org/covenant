@@ -54,6 +54,9 @@ export const data = {
       videoLight: "/videos/templarLight.mp4",
       videoDark: "/videos/templarDark.mp4",
 
+      posterLight: "/videos/templarLightPoster.jpg",
+      posterDark: "/videos/templarDarkPoster.jpg",
+
       link: {
         src: "https://www.tplr.ai/",
         target: "_blank",
@@ -66,6 +69,9 @@ export const data = {
 
       videoLight: "/videos/basilicaLight.mp4",
       videoDark: "/videos/basilicaDark.mp4",
+
+      posterLight: "/videos/basilicaLightPoster.jpg",
+      posterDark: "/videos/basilicaDarkPoster.jpg",
 
       link: {
         src: "https://basilica.vercel.app/",

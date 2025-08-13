@@ -14,8 +14,8 @@ export default function Video({ data, playing }) {
   const variants = {
     hidden: { opacity: 0 },
     visible: {
-      opacity: 0.6,
-      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 2.2 },
+      opacity: 1,
+      transition: { type: "tween", duration: 0.6, ease: "easeOut", delay: 0.8 },
     },
   };
 
@@ -28,6 +28,8 @@ export default function Video({ data, playing }) {
         <VideoPlayerLoop
           video={data.videoLight}
           videoDark={data.videoDark}
+          posterLight={data.posterLight}
+          posterDark={data.posterDark}
           className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 sm:scale-[0.9]"
           playing={playingVideo}
         />
