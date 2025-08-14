@@ -91,7 +91,7 @@ export default function VideoPlayerLoop({
           <MediaProvider className="bg-white-0 transition-colors duration-250 dark:bg-black-1000">
             {posterLight && (
               <Poster
-                className="absolute left-1/2 top-1/2 aspect-1 h-auto w-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-100 transition-opacity delay-250 duration-650 media-started:opacity-0"
+                className="absolute left-1/2 top-1/2 aspect-1 h-auto w-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-100 mix-blend-darken transition-opacity delay-250 duration-650 media-started:opacity-0"
                 src={posterLight}
                 alt="Video poster light"
               />

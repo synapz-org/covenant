@@ -28,19 +28,24 @@ export const Infinite = ({ data }) => {
   const scrollX = useMotionValue(0);
   const targetScrollX = useMotionValue(0);
 
-  // Măsoară lățimea totală a secvenței (o dată la mount)
-  useEffect(() => {
+  // 1. Extract measurement logic
+  const measureWidths = useCallback(() => {
     if (!scrollerRef.current) return;
     const nodes = Array.from(scrollerRef.current.children);
     sectionWidths.current = nodes.map((node) => node.offsetWidth);
-    // Width of one sequence (not all clones)
     sequenceWidth.current = nodes
       .slice(sections.length * bufferSize, sections.length * (bufferSize + 1))
       .reduce((a, b) => a + b.offsetWidth, 0);
-    // Center on the first "real" sequence
     scrollX.set(sequenceWidth.current);
     targetScrollX.set(sequenceWidth.current);
-  }, [sections]);
+  }, [sections, bufferSize, scrollX, targetScrollX]);
+
+  // 2. Call on mount and on resize
+  useEffect(() => {
+    measureWidths();
+    window.addEventListener("resize", measureWidths);
+    return () => window.removeEventListener("resize", measureWidths);
+  }, [measureWidths]);
 
   // Animare smooth
   useAnimationFrame(() => {

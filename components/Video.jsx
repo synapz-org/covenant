@@ -30,7 +30,7 @@ export default function Video({ data, playing }) {
           videoDark={data.videoDark}
           posterLight={data.posterLight}
           posterDark={data.posterDark}
-          className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 sm:scale-[0.9]"
+          className="!absolute left-1/2 top-1/2 !z-0 h-auto w-full -translate-x-1/2 -translate-y-1/2 scale-[0.9]"
           playing={playingVideo}
         />
       </motion.div>
