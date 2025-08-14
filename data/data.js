@@ -43,7 +43,7 @@ export const data = {
       text: "One Covenant, Many Orders",
     },
     {
-      text: "Summon holy compute",
+      text: "Summon compute",
     },
   ],
   sections: [
