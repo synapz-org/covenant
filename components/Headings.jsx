@@ -108,7 +108,7 @@ export default function Headings({ data }) {
 
   return (
     <Container
-      className="cHeadings !fixed left-0 top-[4.2rem] z-50 w-full md:top-[6.1rem]"
+      className="cHeadings !fixed left-0 top-[4.2rem] z-50 w-full sm:top-[6.1rem]"
       padding
     >
       <motion.div

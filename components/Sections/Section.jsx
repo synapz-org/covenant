@@ -75,7 +75,7 @@ export default function Section({ data }) {
 
   return (
     <motion.div
-      className={`relative mt-[5rem] grid h-[65svh] w-[100vw] place-items-center border-b-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10 sm:border-b-[0] sm:border-r-[1px] md:mt-0 md:h-[100svh] md:w-[45vw] ${data.active && "group cursor-pointer"} ${!data.active && "pointer-events-none"}`}
+      className={`relative mt-[5rem] grid h-[65svh] w-[100vw] place-items-center border-b-[1px] border-[black]/10 transition-colors duration-250 dark:border-[white]/10 md:mt-0 md:h-[100svh] md:w-[45vw] md:border-b-[0] md:border-r-[1px] ${data.active && "group cursor-pointer"} ${!data.active && "pointer-events-none"}`}
       initial="hidden"
       animate={isTransitioning ? "hidden" : "visible"}
       variants={variants}
