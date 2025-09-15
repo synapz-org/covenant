@@ -27,7 +27,7 @@ export const data = {
       {
         label: "Discord",
         icon: "/svg/discord.svg",
-        src: "https://discord.gg/eVjdXKRv",
+        src: "https://discord.gg/KBx4nkEV/",
         target: "_blank",
       },
       {
