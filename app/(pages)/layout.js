@@ -93,8 +93,6 @@ export default async function RootLayout({ children }) {
 export const metadata = {
   title: "Covenant",
   description: "One Covenant, Many Orders.",
-  authors: [{ name: "Gabriel Veres", url: "https://gabrielveres.com" }],
-  creator: "Humanist Studio",
 };
 
 export const viewport = {
