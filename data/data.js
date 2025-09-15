@@ -6,7 +6,7 @@ export const data = {
     items: [
       {
         label: "Github",
-        src: "hhttps://github.com/one-covenant/",
+        src: "https://github.com/one-covenant/",
         target: "_blank",
         hasArrow: true,
       },
@@ -33,7 +33,7 @@ export const data = {
       {
         label: "Github",
         icon: "/svg/github.svg",
-        src: "hhttps://github.com/one-covenant/",
+        src: "https://github.com/one-covenant/",
         target: "_blank",
       },
     ],
