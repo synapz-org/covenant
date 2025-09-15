@@ -6,7 +6,7 @@ export const data = {
     items: [
       {
         label: "Github",
-        src: "https://github.com/",
+        src: "hhttps://github.com/one-covenant/",
         target: "_blank",
         hasArrow: true,
       },
@@ -21,19 +21,19 @@ export const data = {
       {
         label: "X",
         icon: "/svg/x.svg",
-        src: "https://x.com/",
+        src: "https://x.com/covenant_ai/",
         target: "_blank",
       },
       {
         label: "Discord",
         icon: "/svg/discord.svg",
-        src: "https://discord.com/",
+        src: "https://discord.gg/eVjdXKRv",
         target: "_blank",
       },
       {
         label: "Github",
         icon: "/svg/github.svg",
-        src: "https://github.com/",
+        src: "hhttps://github.com/one-covenant/",
         target: "_blank",
       },
     ],
@@ -74,7 +74,7 @@ export const data = {
       posterDark: "/videos/basilicaDarkPoster.jpg",
 
       link: {
-        src: "https://basilica.vercel.app/",
+        src: "https://www.basilica.ai/",
         target: "_blank",
       },
       active: true,
